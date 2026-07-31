@@ -269,12 +269,20 @@ h2.section-title {
 
 .service-card:hover {
     border-color: var(--orange-main);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 115, 0, 0.15);
 }
 
 .service-card i {
     font-size: 3rem;
     color: var(--orange-main);
     margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.service-card:hover i {
+    transform: rotate(-12deg) scale(1.25);
 }
 
 .service-card h3 {
@@ -394,4 +402,211 @@ footer {
 .reveal.visible {
     opacity: 1;
     transform: none;
+}
+
+/* ================= BOTÓN FLOTANTE WHATSAPP (DESKTOP) ================= */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 25px;
+    z-index: 999;
+    background-color: var(--whatsapp-color);
+    color: #fff;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: wa-pulse 2.5s ease-in-out infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.12);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.8);
+    animation: none;
+}
+
+@keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5); }
+    50%       { box-shadow: 0 4px 35px rgba(37, 211, 102, 0.95); }
+}
+
+@media (max-width: 767px) {
+    .whatsapp-float {
+        display: none !important;
+    }
+}
+
+/* ================= STICKY CTA BAR (MOBILE) ================= */
+.sticky-cta {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .sticky-cta {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 998;
+        box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    .sticky-btn {
+        flex: 1;
+        padding: 15px 10px;
+        text-align: center;
+        font-size: 1rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #fff;
+        transition: filter 0.2s;
+    }
+
+    .sticky-btn:active {
+        filter: brightness(0.85);
+    }
+
+    .sticky-phone {
+        background-color: var(--orange-main);
+    }
+
+    .sticky-whatsapp {
+        background-color: var(--whatsapp-color);
+    }
+
+    body {
+        padding-bottom: 56px;
+    }
+}
+
+/* ================= ACTIVE NAV LINK ================= */
+.nav-links a.active {
+    color: var(--orange-main);
+    font-weight: bold;
+}
+
+/* ================= STATS STRIP ================= */
+.stats-strip {
+    background: linear-gradient(135deg, #1a0a00, #2a1200);
+    border-top: 2px solid var(--orange-dark);
+    border-bottom: 2px solid var(--orange-dark);
+    padding: 40px 20px !important;
+    max-width: 100% !important;
+    width: 100%;
+    margin: 0 !important;
+}
+
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.stat-item {
+    text-align: center;
+    min-width: 140px;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--orange-main);
+    line-height: 1;
+}
+
+.stat-suffix {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--orange-light);
+}
+
+.stat-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ================= FAQ ================= */
+.faq-list {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid #333;
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+
+.faq-item.open {
+    border-color: var(--orange-main);
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 18px 20px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.3s;
+}
+
+.faq-question:hover {
+    color: var(--orange-light);
+}
+
+.faq-question i {
+    flex-shrink: 0;
+    color: var(--orange-main);
+    transition: transform 0.35s ease;
+}
+
+.faq-item.open .faq-question i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 20px;
+}
+
+.faq-item.open .faq-answer {
+    max-height: 200px;
+    padding: 0 20px 18px;
+}
+
+.faq-answer p {
+    color: var(--text-muted);
+    line-height: 1.7;
 }
