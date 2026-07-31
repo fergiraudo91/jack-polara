@@ -1,0 +1,348 @@
+/* ================= PALETA DE COLORES Y VARIABLES ================= */
+:root {
+    --bg-dark: #121212; /* Gris muy oscuro, no negro total */
+    --bg-card: #1e1e1e;
+    --orange-main: #ff7300;
+    --orange-light: #ff9d47;
+    --orange-dark: #cc5c00;
+    --text-light: #f4f4f4;
+    --text-muted: #b3b3b3;
+    --whatsapp-color: #25D366;
+}
+
+/* ================= RESET Y MOBILE FIRST ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ================= NAVEGACIÓN ================= */
+header {
+    background-color: #000000f2;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--orange-main);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo {
+    color: var(--orange-main);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.img-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: none;
+    list-style: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: #000;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.nav-links.active {
+    display: flex;
+}
+
+.nav-links li {
+    margin: 15px 0;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange-main);
+}
+
+.menu-toggle {
+    color: var(--orange-main);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* ================= HERO SECTION (OPTIMIZADO PARA LA ILUSTRACIÓN) ================= */
+.hero {
+    padding: 110px 20px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg-dark) 0%, #221204 100%);
+    border-bottom: 1px solid var(--orange-dark);
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    color: var(--orange-main);
+    margin-bottom: 20px;
+}
+
+.hero-image-container {
+    max-width: 450px;
+    margin: 0 auto 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--orange-main);
+}
+
+.hero-character-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+}
+
+.cta-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+    padding: 16px 20px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-phone {
+    background-color: var(--orange-main);
+    color: #fff;
+    border: none;
+}
+
+.btn-whatsapp {
+    background-color: var(--whatsapp-color);
+    color: #fff;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 115, 0, 0.3);
+}
+
+/* ================= SECCIONES GENERALES ================= */
+section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2.section-title {
+    text-align: center;
+    color: var(--orange-main);
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* ================= SOBRE NOSOTROS ================= */
+.about-content {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--orange-main);
+    margin-bottom: 30px;
+}
+
+.about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: var(--bg-card);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.feature-item i {
+    font-size: 2rem;
+    color: var(--orange-main);
+}
+
+/* ================= SERVICIOS ================= */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.service-card {
+    background-color: var(--bg-card);
+    padding: 30px 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #333;
+    transition: border-color 0.3s;
+}
+
+.service-card:hover {
+    border-color: var(--orange-main);
+}
+
+.service-card i {
+    font-size: 3rem;
+    color: var(--orange-main);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* ================= TESTIMONIOS ================= */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.review-card {
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: 10px;
+    font-style: italic;
+}
+
+.review-card .stars {
+    color: var(--orange-main);
+    margin-bottom: 10px;
+}
+
+.review-card h4 {
+    margin-top: 15px;
+    font-style: normal;
+    color: var(--orange-light);
+}
+
+/* ================= MAPA ================= */
+.map-container {
+    width: 100%;
+    height: 350px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--orange-main);
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background-color: #000;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid #333;
+    margin-top: 40px;
+}
+
+.seo-footer-text {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+/* ================= VERSION DESKTOP / RESPONSIVE ================= */
+@media (min-width: 768px) {
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        background-color: transparent;
+        padding: 0;
+    }
+
+    .nav-links li {
+        margin: 0 0 0 25px;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .hero {
+        padding: 140px 20px 60px;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .cta-container {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .about-features {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .services-grid, .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
