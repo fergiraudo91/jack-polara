@@ -99,14 +99,47 @@ header {
     color: var(--orange-main);
     font-size: 1.8rem;
     cursor: pointer;
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .menu-toggle {
+        display: block !important;
+    }
 }
 
 /* ================= HERO SECTION (OPTIMIZADO PARA LA ILUSTRACIÓN) ================= */
+
+.hero-logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 25px;
+}
+
+.hero-logo {
+    width: 220px; /* Podés ajustar el tamaño si lo querés más grande o chico */
+    height: 220px;
+    object-fit: contain;
+    border-radius: 50%; /* Asegura el formato circular */
+    
+    /* Opcional: Le da un brillo naranja suave de fondo sin arruinar la transparencia */
+    filter: drop-shadow(0 4px 15px rgba(255, 115, 0, 0.35));
+    transition: transform 0.3s ease;
+}
+
+.hero-logo:hover {
+    transform: scale(1.05); /* Pequeño efecto de zoom al pasar el mouse */
+}
+
 .hero {
     padding: 110px 20px 40px;
     text-align: center;
     background: linear-gradient(180deg, var(--bg-dark) 0%, #221204 100%);
     border-bottom: 1px solid var(--orange-dark);
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
 }
 
 .hero h1 {
@@ -320,10 +353,6 @@ footer {
         margin: 0 0 0 25px;
     }
 
-    .menu-toggle {
-        display: none;
-    }
-
     .hero {
         padding: 140px 20px 60px;
     }
@@ -345,4 +374,24 @@ footer {
     .services-grid, .reviews-grid {
         grid-template-columns: repeat(3, 1fr);
     }
+}
+
+/* ================= SCROLL REVEAL ANIMATIONS ================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(55px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.from-left {
+    transform: translateX(-65px);
+}
+
+.reveal.from-right {
+    transform: translateX(65px);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
 }
